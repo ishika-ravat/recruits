@@ -1,0 +1,40 @@
+---
+title: "recruits"
+author: "Ishika Ravat" 
+format: html
+execute:
+  echo: false
+---
+
+In this tutorial we will be measuring the heights of USMC recruits taking into account their sex. We will use data from the NHANES to estimate the average heights of male and female recruits in this upcoming year.
+
+```{r}
+#| message: false
+library(tidyverse)
+library(primer.tutorials)
+
+ggplot(recruits, aes(x = height, fill = sex)) +
+  geom_density(alpha = 0.6, color = "white", linewidth = 0.6) +
+  scale_fill_manual(values = c("Female" = "#e41a1c", "Male" = "#377eb8")) +
+  labs(
+    title = "Height Distribution of Recruits by Sex",
+    subtitle = "Male recruits are on average taller and show wider variation than female recruits",
+    x = "Height (cm)",
+    y = "Density",
+    fill = "Sex",
+    caption = "Source: recruits dataset from primer.tutorials"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 15, margin = margin(b = 6)),
+    plot.subtitle = element_text(color = "grey35", size = 11, margin = margin(b = 12)),
+    plot.caption = element_text(face = "italic", color = "grey50", size = 9, margin = margin(t = 12)),
+    legend.position = "top",
+    panel.grid.minor = element_blank()
+  )
+```
+
+```{r}
+recruits |> count(sex)
+```
+
