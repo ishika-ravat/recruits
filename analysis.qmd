@@ -11,6 +11,7 @@ In this tutorial we will be measuring the heights of USMC recruits taking into a
 ```{r}
 #| message: false
 library(tidyverse)
+library(tidymodels)
 library(primer.tutorials)
 
 ggplot(recruits, aes(x = height, fill = sex)) +
