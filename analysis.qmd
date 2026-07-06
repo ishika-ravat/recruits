@@ -6,7 +6,7 @@ execute:
   echo: false
 ---
 
-In this tutorial we will be measuring the heights of USMC recruits taking into account their sex. We will use data from the NHANES to estimate the average heights of male and female recruits in this upcoming year.
+In this tutorial we will be measuring the heights of USMC recruits taking into account their sex. We will use data from the NHANES to estimate the average heights of male and female recruits in this upcoming year. A potential weakness in my model Is that I have 40 male rows and 10 female rows, meaning this data is not very representative of the population.
 
 ```{r}
 #| message: false
